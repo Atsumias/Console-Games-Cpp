@@ -1,36 +1,69 @@
-# Fichiers executables Windows
+
+# Executables Windows
 *.exe
+*.out
+*.app
 
-# Fichiers temporaires
+# Temporary files
 *.tmp
+*.log
+*.bak
+*.swp
 
-# Fichiers de compilation
+# Prerequisites
+*.d
+
+# Compiled object files
 *.o
 *.obj
 *.slo
 *.lo
-*.d
 
-# Dossiers de compilation
-build/
-bin/
-
-# En-tetes precompiles
+# Precompiled headers
 *.gch
 *.pch
 
-# Fichiers de l'editeur de liens
+# Linker files
 *.ilk
 
-# Fichiers de debogage
+# Debugger files
 *.pdb
+*.dwo
 
-# Bibliotheques compilees
+# Compiled dynamic libraries
 *.so
 *.dylib
 *.dll
 *.so.*
 
-# Modules Fortran
+# Compiled static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Fortran module files
 *.mod
 *.smod
+
+# Build directories
+build/
+bin/
+[Bb]uild/
+[Bb]uild-*/
+cmake-build*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# vcpkg
+vcpkg_installed/
+
+# Test output and cache
+Testing/
+.cache/
