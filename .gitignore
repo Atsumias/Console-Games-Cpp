@@ -7,7 +7,30 @@
 # Fichiers de compilation
 *.o
 *.obj
+*.slo
+*.lo
+*.d
 
 # Dossiers de compilation
 build/
 bin/
+
+# En-tetes precompiles
+*.gch
+*.pch
+
+# Fichiers de l'editeur de liens
+*.ilk
+
+# Fichiers de debogage
+*.pdb
+
+# Bibliotheques compilees
+*.so
+*.dylib
+*.dll
+*.so.*
+
+# Modules Fortran
+*.mod
+*.smod
