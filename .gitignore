@@ -1,0 +1,13 @@
+# Fichiers executables Windows
+*.exe
+
+# Fichiers temporaires
+*.tmp
+
+# Fichiers de compilation
+*.o
+*.obj
+
+# Dossiers de compilation
+build/
+bin/
