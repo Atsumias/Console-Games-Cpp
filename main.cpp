@@ -8,7 +8,6 @@
 using namespace std;
 
 int main() {
-    srand(time(NULL));          // une seule fois pour tout le programme
     int choix = 0;
 
     while (choix != 3) {
