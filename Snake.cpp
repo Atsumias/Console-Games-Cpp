@@ -1,67 +1,71 @@
+//Include
 #include <iostream>
 #include <conio.h>
 #include <cstdlib>
 #include <ctime>
 #include <windows.h>
 #include "Snake.h"
-                    
-int LARGEUR = 30;
-int HAUTEUR = 20;
 
-struct position {                            //Position du serpent
+//Variable 
+int largeur = 30;
+int hauteur = 20;
+
+//Struct
+struct position {                            
     int x;
     int y;
 };
 
-struct Corps {                               //Corps du serpent composé de la position de la partie du corps, et
-    position pos;                            //des pointeurs vers le corps suivant et le corps d'avant
+struct Corps {                               
+    position pos;                            
     Corps* prec;
     Corps* suiv;
 };
 
-struct Serpent {                            //Tete et queue du serpent 
+struct Serpent {                            
     Corps* tete;
     Corps* queue;
 };
 
-void ajouterTete(Serpent & s, position p) {         
+//Fonction & Void
+void ajouterTete(Serpent & serpent, position p) {         
     Corps* nouveau = new Corps;
     nouveau->pos=p;
     nouveau->prec=nullptr;
-    nouveau->suiv=s.tete;
-    if (s.tete != nullptr){
-        s.tete->prec = nouveau;
+    nouveau->suiv=serpent.tete;
+    if (serpent.tete != nullptr){
+        serpent.tete->prec = nouveau;
     }
     else{
-        s.queue = nouveau;
+        serpent.queue = nouveau;
     }   
-    s.tete = nouveau; 
+    serpent.tete = nouveau; 
 }
 
-void retirerQueue(Serpent & s) {                    // On créer un pointeur qui prends les valeurs de la queue
-    Corps* avant = s.queue;                         // la queue devient l'avant dernier maillon
-    s.queue = avant->prec;                          //Si la queue n'est pas null, le maillon suiv est forcément nul
-    if (s.queue != nullptr){
-        s.queue->suiv = nullptr;
+void retirerQueue(Serpent & serpent) {                    
+    Corps* temp = serpent.queue;                         
+    serpent.queue = temp->prec;                          
+    if (serpent.queue != nullptr){
+        serpent.queue->suiv = nullptr;
     }
     else{
-        s.tete = nullptr;
+        serpent.tete = nullptr;
     }
-    delete avant;
+    delete temp;
 }
 
-bool serpentSurCase(const Serpent & s, position p) {                    // On parcourt le corps du serpent, et on vérifie si son corps est sur la case
-    for (Corps* c = s.tete; c != nullptr; c = c->suiv){
-        if (c->pos.x == p.x && c->pos.y == p.y)
+bool serpentSurCase(const Serpent & serpent, position p) {                    
+    for (Corps* parcourir = serpent.tete; parcourir != nullptr; parcourir = parcourir->suiv){
+        if (parcourir->pos.x == p.x && parcourir->pos.y == p.y)
             return true;
     }
     return false;
 }
 
 void creationArene(char arene[][100]) {                                 
-    for (int i = 0; i < HAUTEUR; ++i) {
-        for (int j = 0; j < LARGEUR; ++j) {
-            if (i==0 || j==0 || i==HAUTEUR-1 || j==LARGEUR-1){
+    for (int i = 0; i < hauteur; ++i) {
+        for (int j = 0; j < largeur; ++j) {
+            if (i==0 || j==0 || i==hauteur-1 || j==largeur-1){
                 arene[i][j] = '#';
             }
             else{
@@ -72,21 +76,21 @@ void creationArene(char arene[][100]) {
 }
 
 void affichage(char arene[][100], int score) {
-    for (int i = 0; i < HAUTEUR; ++i) {
-        for (int j = 0; j < LARGEUR; ++j)
+    for (int i = 0; i < hauteur; ++i) {
+        for (int j = 0; j < largeur; ++j)
         std::cout << arene[i][j];
         std::cout << std::endl;
     }
     std::cout << "Score : " << score << std::endl;
 }
 
-position nouvellePomme(Serpent & s) {                                  // renvoie une position ( x et y )                                                             */
+position nouvellePomme(Serpent & serpent) {                                                                                              
     position p;
-    p.x = rand() % (LARGEUR - 2) + 1;                      //on tire un nombre aléatoire qu'on module a 28, puis on rajoute 1 pour etre entre 1 et 28
-    p.y = rand() % (HAUTEUR - 2) + 1;
-    while (serpentSurCase(s, p)){
-        p.x = rand() % (LARGEUR - 2) + 1;                      
-        p.y = rand() % (HAUTEUR - 2) + 1;
+    p.x = rand() % (largeur - 2) + 1;                      //on tire un nombre aléatoire qu'on module a 28, puis on rajoute 1 pour etre entre 1 et 28
+    p.y = rand() % (hauteur - 2) + 1;
+    while (serpentSurCase(serpent, p)){
+        p.x = rand() % (largeur - 2) + 1;                      
+        p.y = rand() % (hauteur - 2) + 1;
     }
     return p;
 }
@@ -100,10 +104,11 @@ void jeuSnake() {
     bool enVie = true;                                  //Verifie si le joueur a perdu
     int score = 0;                                      //Score du joueur ( s'obtient en mangeant des pommes )
 
+    //Création du serpent
     Serpent serpent;
     serpent.tete=NULL;
     serpent.queue=NULL;
-    ajouterTete(serpent, {15, 10});                     // Utilise la liste serpent, en le plaçant a la bonne position 
+    ajouterTete(serpent, {15, 10});                     
 
     position pomme = nouvellePomme(serpent);            //Apparition de la première pomme
 
@@ -126,7 +131,8 @@ void jeuSnake() {
 
         position nouvelle = {serpent.tete->pos.x + deplacement.x , serpent.tete->pos.y + deplacement.y};
 
-        if (nouvelle.x <= 0 || nouvelle.x >= LARGEUR - 1 || nouvelle.y <= 0 || nouvelle.y >= HAUTEUR - 1){
+        //Condition de vie
+        if (nouvelle.x <= 0 || nouvelle.x >= largeur - 1 || nouvelle.y <= 0 || nouvelle.y >= hauteur - 1){
             enVie = false;
         }
         else if (serpentSurCase(serpent, nouvelle)) {
@@ -146,12 +152,12 @@ void jeuSnake() {
 
         arene[pomme.y][pomme.x] = '*';
 
-        for(Corps* c = serpent.tete; c != nullptr; c = c->suiv){
-            if (c == serpent.tete) {
-                arene[c->pos.y][c->pos.x] = '0';
+        for(Corps* verifCorps = serpent.tete; verifCorps != nullptr; verifCorps = verifCorps->suiv){
+            if (verifCorps == serpent.tete) {
+                arene[verifCorps->pos.y][verifCorps->pos.x] = '0';
             }
             else{
-                arene[c->pos.y][c->pos.x] = 'o';
+                arene[verifCorps->pos.y][verifCorps->pos.x] = 'o';
             }
         }
 
