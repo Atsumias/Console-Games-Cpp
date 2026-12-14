@@ -6,7 +6,7 @@
 
 ## English
 
-Four small console games written in C++ to practice: **Snake**, **Blackjack**, **Mastermind** and **Tic Tac Stack**. A text menu lets you choose which one to play.
+Five small console games written in C++ to practice: **Snake**, **Blackjack**, **Mastermind**, **Tic Tac Stack** and **Brick Breaker**. A text menu lets you choose which one to play.
 
 ### Snake
 
@@ -44,6 +44,16 @@ A variant of Tic Tac Toe for two players on the same keyboard.
 - Careful: if lifting a piece reveals your opponent's alignment, your opponent wins!
 - Coordinates are entered as row then column (0 to 2)
 
+### Brick Breaker
+
+- 30x20 arena with 3 rows of bricks (`X`), a paddle (`=======`) and a ball (`O`)
+- Controls: `Q` (left) and `D` (right) to move the paddle
+- The ball bounces off the walls, the ceiling, the paddle and the bricks
+- Each destroyed brick gives 1 point
+- You have 3 lives: you lose one when the ball goes below the paddle
+- You win when every brick is destroyed, and lose when you run out of lives
+- The paddle and the bricks are stored in separate arrays (the arena is redrawn every frame)
+
 ### Requirements
 
 - Windows (the code uses `conio.h` and `windows.h`)
@@ -52,7 +62,7 @@ A variant of Tic Tac Toe for two players on the same keyboard.
 ### Build and run
 
 ```bash
-g++ -std=c++11 main.cpp Snake.cpp BlackJackV2.cpp mastermind.cpp tictactoe.cpp -o Jeux.exe
+g++ -std=c++11 main.cpp Snake.cpp BlackJackV2.cpp mastermind.cpp tictactoe.cpp casseBrique.cpp -o Jeux.exe
 Jeux.exe
 ```
 
@@ -75,6 +85,8 @@ Console-Games-Cpp/
 ├── mastermind.h
 ├── tictactoe.cpp
 ├── tictactoe.h
+├── casseBrique.cpp
+├── casseBrique.h
 ├── LICENSE
 └── README.md
 ```
@@ -87,6 +99,7 @@ Console-Games-Cpp/
 - Input validation is basic in the main menu, Snake and Blackjack
 - Accented characters in Tic Tac Stack may display incorrectly in some Windows consoles (try `chcp 65001` before launching)
 - No computer opponent in Tic Tac Stack yet
+- Brick Breaker: the ball always bounces the same way on the paddle (the angle could depend on where it hits), and no levels or end screen yet
 - Not cross-platform for now
 
 ### License
@@ -97,7 +110,7 @@ See the `LICENSE` file.
 
 ## Français
 
-Quatre petits jeux en console écrits en C++ pour m'entraîner : **Snake**, **Blackjack**, **Mastermind** et **Tic Tac Stack**. Un menu texte permet de choisir lequel lancer.
+Cinq petits jeux en console écrits en C++ pour m'entraîner : **Snake**, **Blackjack**, **Mastermind**, **Tic Tac Stack** et **Casse-briques**. Un menu texte permet de choisir lequel lancer.
 
 ### Snake
 
@@ -135,6 +148,16 @@ Une variante du Morpion pour deux joueurs sur le même clavier.
 - Attention : si en soulevant une pièce tu découvres l'alignement de l'adversaire, c'est lui qui gagne !
 - Les coordonnées se saisissent en ligne puis colonne (de 0 à 2)
 
+### Casse-briques
+
+- Arène de 30x20 avec 3 rangées de briques (`X`), une raquette (`=======`) et une balle (`O`)
+- Commandes : `Q` (gauche) et `D` (droite) pour déplacer la raquette
+- La balle rebondit sur les murs, le plafond, la raquette et les briques
+- Chaque brique détruite rapporte 1 point
+- Tu as 3 vies : tu en perds une quand la balle passe sous la raquette
+- Tu gagnes quand toutes les briques sont détruites, et tu perds quand il n'y a plus de vies
+- La raquette et les briques sont stockées dans des tableaux séparés (l'arène est redessinée à chaque image)
+
 ### Prérequis
 
 - Windows (le code utilise `conio.h` et `windows.h`)
@@ -143,7 +166,7 @@ Une variante du Morpion pour deux joueurs sur le même clavier.
 ### Compilation et lancement
 
 ```bash
-g++ -std=c++11 main.cpp Snake.cpp BlackJackV2.cpp mastermind.cpp tictactoe.cpp -o Jeux.exe
+g++ -std=c++11 main.cpp Snake.cpp BlackJackV2.cpp mastermind.cpp tictactoe.cpp casseBrique.cpp -o Jeux.exe
 Jeux.exe
 ```
 
@@ -166,6 +189,8 @@ Console-Games-Cpp/
 ├── mastermind.h
 ├── tictactoe.cpp
 ├── tictactoe.h
+├── casseBrique.cpp
+├── casseBrique.h
 ├── LICENSE
 └── README.md
 ```
@@ -178,6 +203,7 @@ Console-Games-Cpp/
 - La validation des saisies est basique dans le menu principal, le Snake et le Blackjack
 - Les caractères accentués du Tic Tac Stack peuvent mal s'afficher dans certaines consoles Windows (essaie `chcp 65001` avant de lancer le programme)
 - Pas d'adversaire ordinateur au Tic Tac Stack pour l'instant
+- Casse-briques : la balle rebondit toujours de la même façon sur la raquette (l'angle pourrait dépendre de l'endroit touché), et il n'y a pas encore de niveaux ni d'écran de fin
 - Pas compatible multiplateforme pour l'instant
 
 ### Licence
